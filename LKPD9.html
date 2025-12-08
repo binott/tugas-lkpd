@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>To-Do List</h3>
+
+<input id="task" placeholder="Tulis tugas...">
+<button onclick="add()">Tambah</button>
+
+<ul id="list"></ul>
+
+<br><br>
+
+<input id="inp" placeholder="Tulis data yang ingin disimpan...">
+<button onclick="save()">Simpan</button>
+<p id="out"></p>
+
+<script>
+function add() {
+  const task = document.getElementById("task");
+  if (!task.value.trim()) return;
+
+  const li = document.createElement("li");
+  li.textContent = task.value;
+  li.onclick = () => li.remove(); // klik untuk hapus
+
+  document.getElementById("list").appendChild(li);
+  task.value = "";
+}
+
+function save() {
+  const inp = document.getElementById("inp");
+  localStorage.data = inp.value;
+  document.getElementById("out").textContent = localStorage.data;
+}
+
+// tampilkan data jika sudah tersimpan sebelumnya
+document.getElementById("out").textContent = localStorage.data || "";
+  // tugas nya gabisa ke simpan cuma di yang kedua tugas bisa kesimpen langsung di localstage//
+  // kalo ada waktu mau nambahin fitur tandai tugas yang udah selesai//
+ 
+</script>
+
+</body>
+</html>
